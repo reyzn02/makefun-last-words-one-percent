@@ -20,6 +20,13 @@ import os
 LINE = "Your two-factor code is 847392. Good luck remembering it in the dark."
 
 
+def write_entry(text: str) -> None:
+    """Write the validated single line to /output/entry.txt."""
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(text + "\n")
+
+
 def main() -> None:
     text = LINE.strip()
     if not text:
@@ -28,9 +35,8 @@ def main() -> None:
         raise SystemExit("entry must be a single line")
     if len(text) > 200:
         raise SystemExit(f"entry is {len(text)} chars, over the 200 cap")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(text + "\n")
+    assert 1 <= len(text) <= 200, "entry must be 1-200 chars"
+    write_entry(text)
 
 
 if __name__ == "__main__":
